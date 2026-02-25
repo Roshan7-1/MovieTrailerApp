@@ -1,0 +1,93 @@
+body {
+  background-color: #111;
+  color: white;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden; /* ✅ prevent side scroll on mobile */
+}
+
+/* NAVBAR */
+.navbar {
+  padding: 20px;
+  background-color: black;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* BANNER */
+.banner {
+  padding: 40px;
+  text-align: center;
+  background: linear-gradient(to right, #000000, #434343);
+}
+
+/* ROW */
+.row {
+  margin-left: 20px;
+}
+
+/* POSTER CONTAINER */
+.row_posters {
+  display: flex;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  padding: 20px;
+  scroll-behavior: smooth; /* ✅ smooth swipe */
+}
+
+.row_posters::-webkit-scrollbar {
+  display: none; /* ✅ hide scrollbar */
+}
+
+/* POSTERS */
+.row_poster {
+  max-height: 160px;
+  margin-right: 10px;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.row_poster:hover {
+  transform: scale(1.1);
+}
+
+/* SEARCH BAR */
+.search_bar {
+  padding: 20px;
+  text-align: center;
+}
+
+.search_bar input {
+  width: 60%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+  .row {
+    margin-left: 10px; /* ✅ better spacing */
+  }
+
+  .row_poster {
+    max-height: 120px;
+  }
+
+  .banner {
+    padding: 25px 15px; /* ✅ banner fits mobile */
+  }
+
+  .search_bar input {
+    width: 90%; /* ✅ full width search */
+  }
+}
+
+/* 📱 TOUCH FEEDBACK */
+.row_poster:active {
+  transform: scale(1.08);
+}
